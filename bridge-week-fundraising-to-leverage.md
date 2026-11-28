@@ -1,190 +1,215 @@
-# Bridge Week: from Fundraising to Leverage
-Goal: move the audience (and LinkedIn's interest graph) from "fundraising" to "leverage + systems" without losing the founders who already follow you.
-Post these 7 days **before** week 1 of the Content System.
+# Bridge Week v2: from Fundraising to Leverage
+Rebuilt against `kentrel-growth-os.md` (all 17 creator notes). 4 posts, Mon–Thu, no scheduling, stay 60 minutes after each.
+Goal: keep the founders who follow you for fundraising, and teach LinkedIn your new topic (leverage, AI employees, founder time).
 
-## The logic
-- Every post **starts in fundraising** (what the algorithm and your audience already know) and **ends in leverage/systems** (where you're going).
-- The fundraising share drops a little every day: Mon is about 80% fundraising, Sun is about 10%.
-- One bridge sentence to repeat all week: **"Raising money didn't fix what was slowing them down. Leverage did."**
-- No invented numbers. Fill each [ ] with your real detail or cut the line.
+## The bridge logic
+- **Hooks keep fundraising words** (the algorithm and your audience know them). **Bodies carry leverage ideas.** [JA bridge rule: start from what they know]
+- The fundraising share drops each day: Mon 70% → Tue 50% → Wed 30% → Thu 20%.
+- Jobs per [43]: Mon Educate/Story · Tue Educate (diagnostic) · Wed Build in public · Thu Story + positioning.
+- Depth per [CR]: 3 deep posts + 1 personal (Thursday). The personal facts are sprinkled in, not the whole post.
+- Fill every `[ ]` with your real detail, or cut the line. Nothing is invented.
 
-| Day | Format | Fundraising → Leverage |
-|---|---|---|
-| Mon | Story (Raise pattern) | 80 / 20 |
-| Tue | Contrarian | 60 / 40 |
-| Wed | Diagnostic | 50 / 50 |
-| Thu | The announcement | 40 / 60 |
-| Fri | Framework | 20 / 80 |
-| Sat | Poll | 20 / 80 |
-| Sun | Newsletter: first Leverage Letter | 10 / 90 |
+## Before Monday
+- [ ] Upload the banner. **Keep the old headline until Thursday.**
+- [ ] Block a LinkedIn Hour Mon–Thu, same time each day
+- [ ] Build an outlier feed of 10 ops/AI/automation creators. From now on, 30% of your comments go there [JS]
+- [ ] Set up the Wednesday AI employee for real (see Wed). You need the screenshot.
 
 ---
 
-## Mon: Story (the pattern you saw at Raise)
+## MON: Story → Lesson → Application · hook = proof + controversy
+**Characters in line 1:** 48 ✅
+
 ```
 I worked with 50+ founders who raised millions.
 
-If you're raising this year, this pattern matters more than your deck.
+If you're raising this year, your deck isn't the bottleneck. You are.
 
-The founders who closed fastest weren't the best pitchers.
-They were the ones whose follow-ups didn't depend on them.
+At Raise, I watched the same thing happen again and again.
 
-The others did everything themselves.
-Investor updates. Data room questions. Follow-ups after every call.
-Each one waited for a free evening.
+The pitch went well.
+The investor asked for one thing: a metric, a deck update, a customer call.
 
-Free evenings don't exist during a raise.
-So the follow-up went out late. Or never.
+And then the follow-up waited.
+For the founder to finish a sales call.
+For the founder to clear their inbox.
+For the founder to have a free evening.
 
-[A real moment you saw, 2–3 lines. No names.]
+[One real moment you saw, 2–3 lines, no names.]
 
-The raise wasn't stuck on the pitch.
-It was stuck on the founder.
+The founders who closed fastest weren't better pitchers.
+Their follow-ups didn't depend on them.
 
-Have you ever lost momentum because a follow-up waited for you?
+Same in sales. Same in hiring. Same in anything that needs a reply.
+
+The lesson:
+Speed isn't a discipline problem.
+It's a system problem.
+
+What to do this week:
+→ List every reply that only you can send
+→ Mark the ones that are really just a draft + your approval
+→ That second list is where your leverage starts
+
+Could your investor follow-ups go out this week without you writing them?
+Yes or no.
 ```
-📌 Comment: "I'll share what the fastest founders did differently this week."
+**Checks:** proof first, "you" in line 2 [CW] · signposting "At Raise" [JA] · broad emotion → niche → cross-industry line [JA] · rhythm: "For the founder to…" ×3 [JA] · no sales CTA, because it's a story [43]
+
+📌 **Pinned comment #1 (bonus):** "Bonus: the 3 follow-ups every raising founder should never write from scratch: the post-meeting recap, the data-room answer, the monthly investor update."
+📌 **Pinned comment #2 (Q&A):** "I'm here for the next 30 minutes. Ask me anything about running a raise without becoming the bottleneck."
 
 ---
 
-## Tue: Contrarian
+## TUE: Diagnostic · hook = value promise + fear
+**Characters in line 1:** 45 ✅
+Format: text post. Optional: test it as a 7-slide carousel in week 3, following the 70/20/10 rule.
+
 ```
-More money won't fix a business that runs through you.
+5 signs you're not ready for more money.
 
-Most founders think the raise solves the bottleneck.
-More cash, more hires, more speed.
+Investors check your metrics. Check this first.
 
-What I saw after the money landed:
-→ More people asking the founder for approval
-→ More meetings the founder had to be in
-→ The same follow-ups, now with bigger stakes
+At Raise I saw founders close the round and then get slower.
+More people. More meetings. Same founder in the middle.
 
 Capital multiplies what's already there.
 If everything waits for you, money multiplies the waiting.
 
-Before you raise, ask a better question:
-What would break if I took 2 weeks off?
+The 5 signs:
 
-That list is your real roadmap.
+1. Proposals wait for you to write them
+→ Every deal slows down when you're busy
 
-Raise money to grow. Install leverage to scale.
-Agree or disagree?
-```
+2. Leads go cold during your busy weeks
+→ Revenue depends on your calendar
 
----
+3. Your team asks before every decision
+→ You hired people, not judgment
 
-## Wed: Diagnostic
-```
-5 signs your business isn't ready for more money.
+4. Monday starts with "what's going on?"
+→ No one prepares the picture for you
 
-Investors check your metrics.
-Check this first:
-
-1. Every proposal waits for you to write it
-2. Leads go cold when you're busy
-3. Your team asks you before every decision
-4. Your Monday starts with "what's going on?"
 5. A week off means a week of fires
+→ The business runs through you
 
-Each "yes" is a responsibility nobody owns.
-Not a person. A responsibility.
+Each "yes" isn't a person you need to hire.
+It's a responsibility nobody owns yet.
 
-Money hires people.
-It doesn't design responsibilities.
+Raise money to grow.
+Install leverage to scale.
 
-That's the work before the raise.
-
-How many did you say yes to? 0–5.
+How many did you say yes to? 0 to 5.
 ```
-📌 Comment: Bottleneck Score link: https://tally.so/r/EqWNo4 "2 minutes, score out of 100."
+**Checks:** a number answer drives comments [JA] · each point = sign + consequence [PA] · balanced line "Raise money to grow / Install leverage to scale" [JA] · one "It's not X" construction ✅
+
+📌 **Pinned comment (CTA, topic-matched) [MG]:** "Want your exact number? The Bottleneck Score takes 2 minutes and gives you a score out of 100: https://tally.so/r/EqWNo4"
+📌 **Pinned comment (objection) [JA]:** "'But my team just needs more training.' Sometimes. But if the decision rules only live in your head, training won't fix it. Writing them down will."
 
 ---
 
-## Thu: The announcement (most important post of the week)
+## WED: Build in public · hook = proof + contrast · VISUAL REQUIRED
+**Characters in line 1:** 54 ✅
+**Visual [8H] [43]:** a screenshot of the real n8n/Make flow, or the Slack approval message with *Approve / Edit / Skip*. The screenshot is the hook. It must be readable in the feed.
+
 ```
-I'm changing what I write about.
+I stopped writing follow-ups. I still approve every one.
 
-For [time period] I wrote about fundraising.
-Decks, investors, pipelines.
+If your follow-ups wait for your free evening, steal this.
 
-Here's what working with 50+ founders taught me:
-Fundraising was rarely the real problem.
+Here's the AI employee I built this week:
 
-The real problem showed up before and after the money:
-the business ran through the founder.
+Responsibility: follow up with every lead quiet for 3+ days
+Context: CRM notes, last call summary, my past emails
+Tools: [your stack, e.g. HubSpot + n8n + Claude + Slack]
+Boundaries: it never sends, never prices, never promises
+Approval: drafts land in Slack → Approve, Edit or Skip
 
-So from now on I write about one thing:
-installing leverage, so the business stops running through you.
+What happened in the first [X days]:
+→ [N] drafts prepared
+→ [N] approved without edits
+→ [N] I rewrote, then fixed the instructions
 
-How I do it: AI employees.
-Not tools. Responsibilities you design, executed by AI,
-approved by a human.
+What broke: [one real thing that went wrong]
+
+The draft is AI's job.
+The send is mine.
 
 AI prepares. Humans decide.
 
-If you're raising: stay. Leverage is what makes the money work.
-If you're scaling: this is for you.
+This is the same system I'd install for a founder before a raise:
+investor updates, data-room answers, post-meeting recaps.
+
+Would you let a system draft your follow-ups if you still hit send?
+Yes or no.
+```
+**Checks:** real numbers only ("details create cash") [MG] · the 6 layers of an AI employee [PA] · honest "what broke" [43] · the Judgment Line [PA] · fundraising only as the bridge line at the end
+⚠️ If you haven't built it yet, build it before Wednesday. Don't post this with fake numbers. Swap in Tuesday's carousel instead.
+
+📌 **Pinned comment (behind the scenes):** a second screenshot (the prompt or the flow) + "Want the template? Comment FOLLOW and I'll send it."
+📌 **Pinned comment (bonus):** "The prompt I use is in this Sunday's Leverage Letter → [link]"
+
+---
+
+## THU: Positioning story (the reintroduction) · hook = contrast + emotional agreement
+**Characters in line 1:** 49 ✅
+**Update your headline + About the same morning.**
+
+```
+For [X years] I helped founders raise money.
+
+If you're building a company that still runs through you, this is for you now.
+
+Here's what 50+ founders taught me:
+the raise was rarely the real problem.
+
+Before the money: every follow-up waited for the founder.
+After the money: every decision did.
+
+Same founder. Bigger stakes.
+
+So I'm changing what I build and write about.
+
+From now on, one thing:
+installing leverage, so the business stops running through you.
+
+How: AI employees.
+A responsibility you design, executed by AI, approved by a human.
+AI prepares. Humans decide.
+
+A few things you don't know about me:
+→ I'm 23 and build Kentrel from Morocco
+→ [personal fact 2]
+→ [personal fact 3]
+→ [personal fact 4]
+→ [personal fact 5]
+
+If you followed me for fundraising, stay.
+Leverage is what makes the money work.
 
 What's one task you'd hand off tomorrow if you could?
 ```
-⚠️ Reply to every comment in the first hour. This post resets your positioning.
+**Checks:** "you" in line 2 fixes the irrelevance mistake [CW] · story arc [DK] · personal facts = reintroduction post [JA] · 5% personal [CR] · ideal follower post [43] · no hard sell; the question invites people to name a task, which turns into DMs
+
+📌 **Pinned comment (CTA):** "Every Sunday I break down one AI employee in The Leverage Letter → [link]"
+📌 **Pinned comment (Q&A):** "Reply with the task you'd hand off. I'll tell you how I'd build the AI employee for it."
+⚠️ Reply to **every** comment within 60 minutes. The replies to this post seed your next 2 weeks of content (mine them [JA]).
 
 ---
 
-## Fri: Framework
-```
-The founders who raise well and scale well do one thing differently.
-
-They separate preparing from deciding.
-
-Here's the Judgment Line:
-
-AI prepares:
-→ Investor update drafts
-→ Follow-up drafts after every call
-→ Lead research
-→ Meeting summaries
-
-Humans decide:
-→ Price
-→ Who to partner with
-→ What to promise
-→ Anything a client or investor reads
-
-Draw that line once.
-Then 80% of the "only I can do it" work isn't only yours anymore.
-
-Want me to send you the Judgment Line template? Comment LINE.
-```
-(Only say "80%" if you're happy to frame it as an estimate, or change to "most of".)
-
----
-
-## Sat: Poll
-```
-Founders: what eats most of your week?
-
-→ Follow-ups and proposals
-→ Team questions and approvals
-→ Reporting and updates
-→ Fundraising
-```
-Why: the answers show you how much of your audience has already moved over, and the poll itself pushes your reach toward "operations" topics.
-
----
-
-## Sun: First issue of The Leverage Letter
+## SUN: The Leverage Letter, issue #1
 **Subject:** Why I stopped writing about fundraising
-- What 50+ founders taught you (the Monday story, expanded)
-- The Judgment Line explained
-- One AI employee to build this week: **the follow-up drafter** (6 steps from the playbook)
-- CTA: Bottleneck Score + "reply with your score"
+1. The Raise pattern (Monday's post, expanded with the full story)
+2. The Judgment Line explained, with the red/green split
+3. Build of the week: the follow-up AI employee (Wednesday), with the full prompt and setup ("be generous to a fault" [MG])
+4. CTA: "Take the Bottleneck Score and reply with your number." This replies-to-email step also works as your buyer survey [MG].
 
 ---
 
-## Rules for bridge week
-- Keep fundraising **words** in the hook (the algorithm still knows them), and put leverage **ideas** in the body.
-- Comment on 10–15 posts a day from ops/AI/automation founders, not only fundraising creators. This teaches the algorithm your new neighbourhood.
-- Update your headline and About the same day as Thursday's announcement.
-- Expect reach to dip for 2–4 weeks. That's the audience re-sorting, not failure. (Hypothesis, not a guaranteed algorithm fact.)
-- After this week, fundraising appears at most once a month, always as the "before" in a leverage story.
+## Bridge-week rules
+- **Comments:** 10+ a day. Shift toward ops/AI creators and founders [JS].
+- **Don't delete old fundraising posts.** They still bring followers who can move over.
+- **Reach dip:** expect 2–4 weeks of lower reach while the audience re-sorts. This is a hypothesis, not a confirmed algorithm fact.
+- **After this week:** fundraising appears at most once a month, only as the "before" in a leverage story.
+- **Track in Notion:** each post's hook type, comments, Bottleneck Score takers (UTM `?utm_source=li_bridge_tue`), and DMs.
+- **Week 2** starts the Content System calendar (Contrarian Monday "Your next hire should be leverage, not headcount", and so on).
