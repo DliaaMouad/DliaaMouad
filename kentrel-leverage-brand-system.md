@@ -97,8 +97,12 @@ This is backed by doing the work in public (section F).
 
 ## D. Profile: copy-paste ready
 
-### Headline (≈220 characters)
-> I help agency & consultancy founders stop being the bottleneck | AI leverage for sales + decisions, humans stay in control | Founder, Kentrel | Ex-Raise (50+ founders)
+### Headline (short, Matt Gray style: own the word, name the buyer, one point of view)
+> **Leverage for agency founders. AI prepares, humans decide.**
+
+Alternatives:
+- The leverage system for agency founders who are the bottleneck.
+- I give agency founders leverage, not more headcount.
 
 ### Banner copy (keep the design, change the words)
 - **Eyebrow:** LEVERAGE ARCHITECT FOR FOUNDER-LED SERVICE FIRMS
