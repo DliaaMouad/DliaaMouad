@@ -18,7 +18,7 @@ Goal: keep the founders who follow you for fundraising, and teach LinkedIn your 
 ---
 
 ## MON: Story → Lesson → Application · hook = proof + controversy
-**Characters in line 1:** 48 ✅
+**Characters in line 1:** 47 ✅
 
 ```
 I worked with 50+ founders who raised millions.
@@ -62,7 +62,7 @@ Yes or no.
 ---
 
 ## TUE: Diagnostic · hook = value promise + fear
-**Characters in line 1:** 45 ✅
+**Characters in line 1:** 40 ✅
 Format: text post. Optional: test it as a 7-slide carousel in week 3, following the 70/20/10 rule.
 
 ```
@@ -109,7 +109,7 @@ How many did you say yes to? 0 to 5.
 ---
 
 ## WED: Build in public · hook = proof + contrast · VISUAL REQUIRED
-**Characters in line 1:** 54 ✅
+**Characters in line 1:** 56 ✅
 **Visual [8H] [43]:** a screenshot of the real n8n/Make flow, or the Slack approval message with *Approve / Edit / Skip*. The screenshot is the hook. It must be readable in the feed.
 
 ```
@@ -152,7 +152,7 @@ Yes or no.
 ---
 
 ## THU: Positioning story (the reintroduction) · hook = contrast + emotional agreement
-**Characters in line 1:** 49 ✅
+**Characters in line 1:** 44 ✅
 **Update your headline + About the same morning.**
 
 ```
