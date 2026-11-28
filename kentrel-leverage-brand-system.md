@@ -20,7 +20,7 @@ Phase 1 + 2. Built from Caleb Ralston, Josh Sanders, Hormozi, Matt Gray (×3), D
 
 ### Assumptions (hypotheses, not confirmed by LinkedIn)
 - Reach factors: comments in the first hour, dwell time, reposts, saves, sends; the "see more" cut at about 3 lines; links in the post body reduce reach. These are creator observations, not LinkedIn documentation, so treat them as tests.
-- Agency founders at $100K+/month will pay $3,500 for a diagnostic from someone with no agency proof yet. **Risky.** Section F is designed around this.
+- Founders at $100K+/month will pay $3,500 for a diagnostic from someone with no proof yet. **Risky.** Section F is designed around this.
 
 ### Unknowns (to fill in)
 - [ ] The exact amount raised through Raise, and whether 2–3 founders will give testimonials
@@ -32,15 +32,15 @@ Phase 1 + 2. Built from Caleb Ralston, Josh Sanders, Hormozi, Matt Gray (×3), D
 
 ## B. Positioning
 
-**Identity:** Leverage Architect for founder-led service businesses.
+**Identity:** Leverage Architect for founders.
 **The word you own:** **LEVERAGE.** "Systems" is allowed only as the *mechanism* ("leverage systems").
 **Category you create:** *Founder Leverage*. Not an AI agency, SDR agency, fractional COO or AI consultant.
 
 ### Brand statement (Caleb's template)
-> I believe founders of agencies and consultancies who want to grow past the founder bottleneck should install **leverage**, not more hires or more AI tools.
+> I believe founders who want to grow past the founder bottleneck should install **leverage**, not more hires or more AI tools.
 
 ### Short version (headline / bio / podcast intro)
-> I help agency founders stop being the bottleneck: AI leverage for sales and decisions, with humans in control.
+> I help founders stop being the bottleneck: AI leverage for sales and decisions, with humans in control.
 
 ### Core point of view
 > **AI should not replace your team. It should give you and your team leverage.**
@@ -49,7 +49,7 @@ Phase 1 + 2. Built from Caleb Ralston, Josh Sanders, Hormozi, Matt Gray (×3), D
 | The industry says | Mouaad believes |
 |---|---|
 | "Automate everything with AI agents." | **Automate the preparation, never the judgment.** AI drafts, humans decide. |
-| "To scale an agency, hire a COO / more managers." | **Your next hire should be leverage, not headcount.** |
+| "To scale a company, hire a COO / more managers." | **Your next hire should be leverage, not headcount.** |
 | "Buy the best AI tools." | **Tools add work. Leverage removes it.** One redesigned workflow beats 15 tools. |
 
 **Lead with #1.** It's the most ownable, the safest (it doesn't attack jobs), and it fits "human-first".
@@ -57,7 +57,7 @@ Phase 1 + 2. Built from Caleb Ralston, Josh Sanders, Hormozi, Matt Gray (×3), D
 ### Associations
 - **Known for:** founder leverage · sales-ops systems · human-approval design
 - **Known against:** AI hype · replacing people with bots · tool stacking
-- **Never claim (to avoid traps later):** "AI will replace agencies", "never hire", "fully autonomous"
+- **Never claim (to avoid traps later):** "AI will replace teams", "never hire", "fully autonomous"
 - **Signature look:**
   - Kentrel green (keep)
   - One visual template: **"Leverage Map"** (the hub diagram you already use)
@@ -79,7 +79,7 @@ Phase 1 + 2. Built from Caleb Ralston, Josh Sanders, Hormozi, Matt Gray (×3), D
 
 ## C. The bridge from fundraising to leverage (without looking fake)
 **The story:**
-> "For 2 years I helped 50+ founders raise money. The pattern was never the deck. It was the founder: the bottleneck in every investor follow-up, every update, every decision. So I built systems to take that load off them. Now I do the same for agency and consultancy founders, where the bottleneck costs real revenue every week."
+> "For 2 years I helped 50+ founders raise money. The pattern was never the deck. It was the founder: the bottleneck in every investor follow-up, every update, every decision. So I built systems to take that load off them. Now I do the same for founders, where the bottleneck costs real revenue every week."
 
 **The rule (Caleb + Hormozi):** don't hide Raise. Raise is your **origin story and proof**, not your topic.
 
@@ -98,14 +98,14 @@ This is backed by doing the work in public (section F).
 ## D. Profile: copy-paste ready
 
 ### Headline (short, Matt Gray style: own the word, name the buyer, one point of view)
-> **Leverage for agency founders. AI prepares, humans decide.**
+> **Leverage for founders. AI prepares, humans decide.**
 
 Alternatives:
-- The leverage system for agency founders who are the bottleneck.
-- I give agency founders leverage, not more headcount.
+- The leverage system for founders who are the bottleneck.
+- I give founders leverage, not more headcount.
 
 ### Banner copy (keep the design, change the words)
-- **Eyebrow:** LEVERAGE ARCHITECT FOR FOUNDER-LED SERVICE FIRMS
+- **Eyebrow:** LEVERAGE ARCHITECT FOR FOUNDERS
 - **Title:** Stop being the bottleneck. **Install leverage.**
 - **Chips:**
   - Lead Recovery OS
@@ -116,7 +116,7 @@ Alternatives:
 
 ### About
 ```
-Most agency founders aren't short on clients. They're short on leverage.
+Most founders aren't short on clients. They're short on leverage.
 
 At $100K–$1M a month, the business still runs through you.
 You qualify the leads. You chase the follow-ups. You scope the proposals.
@@ -125,7 +125,7 @@ You answer the escalations. You make every weekly call.
 You built a team. But the decisions still wait for you.
 
 I'm Mouaad, founder of Kentrel.
-I install AI leverage into founder-led agencies, consultancies and premium service firms,
+I install AI leverage into founder-led businesses,
 so the founder stops being the bottleneck,
 without replacing the team, lowering quality, or letting a bot talk to your clients.
 
@@ -151,18 +151,18 @@ Start here:
 ```
 
 ### Featured (in this order)
-1. **Bottleneck Score** (lead magnet, branded image: "Is your agency running on you? Score it in 3 minutes")
+1. **Bottleneck Score** (lead magnet, branded image: "Is your company running on you? Score it in 3 minutes")
 2. **The Leverage Letter** (rename your Substack; keep the green design; subtitle "One leverage system for founder-led firms, every Sunday")
 3. **Leverage Diagnostic** (a Kentrel page: who it's for, what you get, price "from $3,500", application form)
 4. **Your best post** (update monthly)
 
 ### Experience
-- **Kentrel, Founder:** "Leverage architecture for founder-led agencies and consultancies. AI sales-ops and decision systems, built with human approval at every client-facing step."
+- **Kentrel, Founder:** "Leverage architecture for founder-led companies. AI sales-ops and decision systems, built with human approval at every client-facing step."
 - **Raise:** "Worked with 50+ founders on investor research, outreach, pitch decks and follow-up systems. Founders raised [$X]M combined." (fill in the real number)
 - Rewrite each older role in 1–2 lines that highlight anything involving **pipeline, CRM, sales enablement or operations**.
 
 ### Settings
-- Creator mode topics: #leverage #agencyowners #salesoperations #ai #founders
+- Creator mode topics: #leverage #founders #ceo #salesoperations #ai
 - Custom URL is already done ✔
 - Premium (Jasmin): worth it for the link in the feed, InMail and analytics
 - Settings → Permitted services: disconnect all automation tools
@@ -190,9 +190,9 @@ Start here:
 
 ## F. Proof plan (Hormozi: "do epic work", through volume)
 1. **Install Kentrel on Kentrel.** Build your own Lead Recovery OS, proposal drafter and weekly founder dashboard. Show them in public, with real screenshots.
-2. **"30 Bottleneck Teardowns in 30 days":** free 20-minute calls with agency founders. For each one, publish an anonymized Leverage Map with permission. This gives you data, stories and leads at the same time.
+2. **"30 Bottleneck Teardowns in 30 days":** free 20-minute calls with founders. For each one, publish an anonymized Leverage Map with permission. This gives you data, stories and leads at the same time.
 3. **5 founding diagnostics** → 3 case studies with real numbers → raise the price to $3,500.
-4. **Belt moment (quarterly):** Q1: "The State of Founder Leverage in Agencies", built from your Bottleneck Score data (original research, highly shareable).
+4. **Belt moment (quarterly):** Q1: "The State of Founder Leverage", built from your Bottleneck Score data (original research, highly shareable).
 5. Collect testimonials with testimonial.to. Track the source of every lead with UTM links.
 
 ---
@@ -212,8 +212,8 @@ Start here:
 - Leverage Maps
 
 **20% niche-wide:**
-- Agency economics
-- How AI is changing service firms
+- Founder economics
+- How AI is changing companies
 - Founder decision-making
 
 **5% personal:**
@@ -229,8 +229,8 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 | Expert | Revenue leverage | "The follow-up system that recovers deals your team forgot" |
 | Expert | Decision leverage | "The 1-page Monday dashboard that replaced 4 meetings" |
 | Expert | The Judgment Line | "What AI should never send to a client without approval" |
-| Expert | Teardowns | "I mapped an agency founder's week: 23 hours were leverage-able" |
-| Interest | AI × service businesses | "Agencies won't die from AI. Founder-dependent ones will." |
+| Expert | Teardowns | "I mapped an founder's week: 23 hours were leverage-able" |
+| Interest | AI × business | "Companies won't die from AI. Founder-dependent ones will." |
 | Interest | Founder leverage mindset | "You don't have a team problem. You have a decision-routing problem." |
 
 ### Weekly format mix
@@ -240,7 +240,7 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 | Tue | Leverage Map image or PDF carousel (system breakdown) | Matt Gray / Josh |
 | Wed | Text post + 60–90 second screen-recording video of a real build (niche) | Jasmin: the video feed rewards niche topics |
 | Thu | Lead magnet post ("Comment LEVERAGE for the Bottleneck Score") or teardown | Josh |
-| Monthly | 1 poll ("Who approves proposals in your agency? Founder / Sales lead / Nobody") | Market research |
+| Monthly | 1 poll ("Who approves proposals in your company? Founder / Sales lead / Nobody") | Market research |
 
 ### Accordion → 70/20/10
 - **Weeks 1–4:** test 16 posts across the 6 pillars and 4 formats.
@@ -257,7 +257,7 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 
 [Pain expansion: 2–3 short lines, broad emotion, no niche jargon]
 
-[Signpost: "I mapped 12 agency founders' weeks this month…"]
+[Signpost: "I mapped 12 founders' weeks this month…"]
 
 [Body: numbered steps, 1–2 lines each, lots of white space]
 
@@ -271,11 +271,11 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 - **Pinned comment 2:** CTA (Bottleneck Score / newsletter link). Links go in comments, not the post body (hypothesis, to be tested).
 
 ### Hook bank (adapt and test)
-1. "Your agency doesn't have a sales problem. It has a founder problem."
-2. "I mapped an agency founder's week. 23 of 52 hours didn't need him."
+1. "Your company doesn't have a sales problem. It has a founder problem."
+2. "I mapped an founder's week. 23 of 52 hours didn't need him."
 3. "AI shouldn't replace your team. It should give them leverage."
 4. "The most expensive person in your follow-up process is you."
-5. "Every agency at $150K/month hits the same wall. It's not hiring."
+5. "Every company at $150K/month hits the same wall. It's not hiring."
 6. "AI prepares. Humans decide. Here's where to draw the line."
 7. "Stop buying AI tools. Start installing leverage."
 8. "Your proposals take 6 hours. They should take 40 minutes. Here's the system."
@@ -286,15 +286,15 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 - "AI prepares. Humans decide."
 - "Tools add work. Leverage removes it."
 - "Don't hire your way out of a bottleneck. Design your way out."
-- "The more you automate the boring, the more human your agency gets."
+- "The more you automate the boring, the more human your company gets."
 - "Leverage isn't doing more. It's deciding less."
 
 ### Engagement system (daily, about 60–75 minutes on posting days)
 - **LinkedIn Hour** at a fixed time. The best fit for the US and EU from Morocco is roughly **14:00–15:00 Morocco time** (morning on the US East Coast, afternoon in Europe; the GCC is evening). Hypothesis, to be tested.
 - **10–20 thoughtful comments a day, split:**
   - 30% big creators (Matt Gray, Ruben Hassid, Justin Welsh, Chris Donnelly…)
-  - 30% agency and ops voices (agency-growth coaches, agency founders who post)
-  - 30% ICP agency founders and their company pages
+  - 30% operator and founder voices (operators, founders who post)
+  - 30% ICP founders and their company pages
   - 10% peers
 - Comment types to rotate:
   - The "Judgment Line" add-on
@@ -318,7 +318,7 @@ Sprinkle the personal into other posts rather than giving it its own posts.
   - Biggest bottleneck
   - "Want a Diagnostic?"
 - Tag subscribers by bottleneck and send 3 emails solving that bottleneck → Diagnostic CTA.
-- Join the Substack recommendations network with ops, agency and AI writers.
+- Join the Substack recommendations network with ops, founder and AI writers.
 
 ---
 
@@ -326,19 +326,19 @@ Sprinkle the personal into other posts rather than giving it its own posts.
 | # | Day | Post |
 |---|---|---|
 | 1 | Mon W1 | **Bridge post:** "Why I stopped writing about fundraising" (written below) |
-| 2 | Tue | Leverage Map carousel: "The 3 Leverage Layers of a founder-led agency" |
+| 2 | Tue | Leverage Map carousel: "The 3 Leverage Layers of a founder-led company" |
 | 3 | Wed | Text + video: "I built my own Lead Recovery OS. Here's the n8n flow (90 sec)" |
 | 4 | Thu | Lead magnet: "Comment LEVERAGE for the Bottleneck Score" |
 | 5 | Mon W2 | Contrarian: "AI prepares. Humans decide." (written below) |
-| 6 | Tue | Carousel: "The Judgment Line: 12 agency tasks, AI vs human" |
+| 6 | Tue | Carousel: "The Judgment Line: 12 founder tasks, AI vs human" |
 | 7 | Wed | Story: "What 50 founders taught me about bottlenecks" (fundraising used as the example) |
-| 8 | Thu | Teardown #1: "I mapped an agency founder's week" (anonymized) |
+| 8 | Thu | Teardown #1: "I mapped an founder's week" (anonymized) |
 | 9 | Mon W3 | "Your next hire should be leverage, not headcount" |
 | 10 | Tue | Carousel: "The proposal system: 6 hours → 40 minutes, human-approved" |
 | 11 | Wed | Video: the Monday founder dashboard, built live |
-| 12 | Thu | Poll: "Who approves proposals in your agency?" + an insight post on the results |
+| 12 | Thu | Poll: "Who approves proposals in your company?" + an insight post on the results |
 | 13 | Mon W4 | Personal: "I'm 23, based in Morocco, building for US/UK founders. Here's my operating rule." |
-| 14 | Tue | Carousel: "7 workflows every $100K/month agency should stop doing by hand" |
+| 14 | Tue | Carousel: "7 workflows every $100K/month founder should stop doing by hand" |
 | 15 | Wed | Teardown #2 + "30 teardowns in 30 days" public challenge launch (belt moment) |
 | 16 | Thu | Lead magnet v2 + first founding diagnostic offer, mentioned mid-post |
 
@@ -369,17 +369,17 @@ Same founder. More leverage.
 
 Then I noticed something.
 The founders with the biggest bottleneck weren't raising.
-They were running agencies and consultancies doing $100K+ a month.
+They were running companies doing $100K+ a month.
 Great teams. Real clients.
 And the business still runs through one person.
 
 That's what I'm building now at Kentrel.
-AI leverage for founder-led service firms.
+AI leverage for founders.
 AI prepares. Humans decide.
 
 So from today, I write about one word: leverage.
 If you came for fundraising, you'll still recognize the thinking.
-If you run a service business, this is for you.
+If you run a company, this is for you.
 
 Founders: how many hours a week does your business need you for things a system could prepare?
 Give me a number.
@@ -389,7 +389,7 @@ Give me a number.
 ```
 AI shouldn't replace your team. It should give them leverage.
 
-Here's where most agencies get AI wrong.
+Here's where most companies get AI wrong.
 
 They automate the judgment
 and keep the busywork.
@@ -427,7 +427,7 @@ Yes or no.
 
 ### Post 3: Lead magnet (Thu W1)
 ```
-Is your agency running on leverage or on you?
+Is your company running on leverage or on you?
 
 Most founders guess. Few measure.
 
