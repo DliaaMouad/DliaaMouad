@@ -57,7 +57,7 @@ node .claude/skills/thumbnail-designer/render.js "$WORK/reveal.html" "$WORK/out.
 
 Edit the copied HTML for the words. Set `left`, `top` and `width` on `.face` for every new photo: photos are cropped differently from the placeholder. The cutout must run off the bottom of the frame, and shoulders must not cover the labels (move the labels if they do).
 
-If the photo is already strongly lit from one side, match `key-left` to it (flip the gradient) or drop the class. Do not reshape or retouch the face. Only use photos the user has the right to use, not another creator's face.
+If the photo is already strongly lit from one side, match `key-left` to it (flip the gradient) or drop the class. **Lighting only on the face** (the user asked for this): multiply the whole photo by one smooth brightness map, same factor for R, G and B, about 2x on the cheeks and at most 3.5x under the cap. No eye, glasses, skin-colour, smoothing, sharpening or lens edits. Drop the `key-*` class and the `.face img` filter when the photo is lit this way. Flip mirrored selfies so logos read correctly. Only use photos the user has the right to use, not another creator's face.
 
 ## 4. Check before sending
 
