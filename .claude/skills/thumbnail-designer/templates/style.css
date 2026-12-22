@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Montserrat:wght@800;900&family=Nanum+Pen+Script&family=Patrick+Hand&family=Playfair+Display:ital,wght@1,800&family=Poppins:wght@800&display=block');
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; }
+body > * { position: absolute; }
+
+/* Face: face.png is a transparent cutout. Set left/top/width per thumbnail. */
+.face img { display: block; width: 100%; filter: contrast(1.08) saturate(1.06) brightness(1.04); }
+.face::after { content: ''; position: absolute; inset: 0; mix-blend-mode: soft-light;
+  -webkit-mask: url(face.png) 0 0 / 100% 100%; mask: url(face.png) 0 0 / 100% 100%; }
+/* key from camera-left, right cheek about 30% darker */
+.key-left::after { background: linear-gradient(100deg, rgba(255,240,225,.55) 25%, transparent 50%, rgba(0,0,0,.6) 80%); }
+/* flat front light, only the lower chest falls off */
+.key-front::after { background: linear-gradient(180deg, rgba(255,245,235,.45), transparent 55%, rgba(0,0,0,.6)); }
+.rim { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 22px rgba(255,255,255,.85)); }
+.lift { filter: drop-shadow(0 0 30px rgba(0,0,0,.55)); }

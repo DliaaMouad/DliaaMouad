@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<!-- JOURNEY: white grid, start to finish curve, some steps pixelated -->
+<style>
+body { background: radial-gradient(ellipse at 50% 42%, #0000 45%, #0005 105%), linear-gradient(#cfcfcf 3px, #0000 3px) 0 34px/86px 86px, linear-gradient(90deg, #cfcfcf 3px, #0000 3px) 30px 0/86px 86px, #fcfcfb; }
+svg { inset: 0; }
+.step { font: 62px/1 'Nanum Pen Script'; fill: #da1316; stroke: #da1316; stroke-width: 1; }
+.end { font: 900 76px/1 Montserrat; letter-spacing: -.03em; }
+.badge { left: 34px; top: 24px; width: 206px; height: 206px; border-radius: 50%; border: 9px solid #fff; background: linear-gradient(#27a6ff, #0670e0);
+  box-shadow: 0 10px 26px #0007; color: #fff; font: 900 88px/188px Montserrat; text-align: center; letter-spacing: -.04em; }
+.fade { left: 0; right: 0; bottom: 0; height: 250px; background: linear-gradient(#0000, #0009); }
+.bar { left: 50%; transform: translateX(-50%); white-space: nowrap; font: 800 88px/1 Montserrat; letter-spacing: -.035em; }
+.b1 { top: 500px; padding: 6px 20px 8px; color: #0b0f14; background: linear-gradient(#22a4fb, #0a86ea); box-shadow: 0 8px 22px #0006; }
+.b2 { top: 604px; color: #fff; text-shadow: 0 5px 14px #000c, 0 0 3px #000; }
+</style>
+<div class="fade"></div>
+<svg width="1280" height="720" fill="none">
+  <!-- pixelate: blur, sample one dot per 13px cell, grow it to fill the cell -->
+  <filter id="px" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feFlood x="6" y="6" width="1" height="1"/><feComposite width="13" height="13"/><feTile result="t"/><feComposite in="b" in2="t" operator="in"/><feMorphology operator="dilate" radius="6"/></filter>
+  <path d="M-10 556C190 520 180 270 400 264C520 262 560 330 640 400S1000 520 940 440C900 380 820 330 872 264C930 190 1190 200 1290 40" stroke="#7d7d7b" stroke-width="9"/>
+  <g fill="#f01014"><circle cx="103" cy="500" r="15"/><circle cx="186" cy="400" r="15"/><circle cx="400" cy="264" r="15"/><circle cx="944" cy="447" r="15"/><circle cx="872" cy="264" r="15"/><circle cx="1102" cy="172" r="15"/></g>
+  <text class="end" x="44" y="606" fill="#da1316">ZERO</text>
+  <text class="step" x="214" y="418">Python</text>
+  <text class="step" x="292" y="226" filter="url(#px)">Maths</text>
+  <text class="step" x="900" y="294">Projects</text>
+  <text class="step" x="974" y="462" filter="url(#px)">Portfolio</text>
+  <text class="end" x="926" y="128" fill="#0d6b1c">AI JOB</text>
+</svg>
+<div class="badge">AI</div>
+<div class="face key-front rim" style="left:280px; top:0; width:720px"><img src="face.png"></div>
+<div class="bar b1">PYTHON TO AI</div>
+<div class="bar b2">ROADMAP</div>
