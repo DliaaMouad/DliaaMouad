@@ -1,0 +1,14 @@
+{
+  "name": "Solenne",
+  "short_name": "Solenne",
+  "description": "A personal AI that runs on your own phone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}
