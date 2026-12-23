@@ -1,88 +1,112 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Solenne</title>
-<meta name="claude:search" content="Solenne is a personal AI chat app, in the style of a phone assistant. You ask questions, get streamed answers, keep past chats, and teach it lessons it follows later. A second mode runs a tiny home-made language model on the device. Sunrise pink and apricot with a split-sun logo.">
+<meta name="claude:search" content="Solenne is a personal AI chat app, a general assistant like ChatGPT. You ask about anything, get formatted answers as they are written, keep past chats in a side menu, and teach it lessons it follows later. A second mode runs a tiny home-made language model on the device. Plain white or dark screen with a small sunrise logo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Marcellus&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#240a1e);--ink:light-dark(#3b1030,#ffe8dc);--soft:light-dark(#fff0ec,#3d1734);--quiet:light-dark(#7a4f6c,#d5a9bd);--strong:light-dark(#3b1030,#ffb98a);--on:light-dark(#fff,#2a0c22);--sky1:light-dark(#ff8da1,#6b1f4d);--sky2:light-dark(#ffc07a,#c4565a);--sun:light-dark(#3b1030,#ffd9a8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1b1e);--ink:light-dark(#1d171b,#f3eef0);--soft:light-dark(#f4f1f2,#322c30);--quiet:light-dark(#6f656b,#ab9fa6);--line:light-dark(#e3dde0,#453d42);--pink:light-dark(#c22a55,#ff9db0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:var(--soft);cursor:pointer}
-button.main{background:var(--strong);color:var(--on);font-weight:600}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--sky1);outline-offset:2px}
-header{display:flex;align-items:center;gap:8px;padding:8px 12px}
-header h1{flex:1;margin:0;font:400 26px/1 Marcellus,Georgia,serif;text-align:center}
-main{overflow-y:auto;overscroll-behavior:contain}
-.col{width:100%;max-width:720px;margin-inline:auto;padding:0 16px}
-#sky{display:grid;min-height:100%;grid-template-rows:minmax(210px,1fr) auto}
-#sky .art{background:linear-gradient(var(--sky1),var(--sky2));display:grid;place-items:center;overflow:hidden}
-#sky svg{height:min(34vh,280px);fill:var(--sun)}
-#sky h2{font:400 clamp(30px,8vw,42px)/1.1 Marcellus,Georgia,serif;margin:24px 0 14px;text-wrap:balance}
-.starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;padding-bottom:16px}
-.starts button{text-align:start;padding-block:10px;border-radius:14px}
-#log{display:grid;gap:18px;padding-block:14px 20px}
-.msg{white-space:pre-wrap;overflow-wrap:anywhere}
-.me{justify-self:end;max-width:85%;background:var(--strong);color:var(--on);padding:10px 16px;border-radius:20px 20px 4px 20px}
-.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
-a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
-.lesson{background:var(--soft);border-radius:16px;padding:14px 16px}
-.lesson p{margin:0 0 10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.note{color:var(--quiet);font-size:14px;margin:0}
-footer{padding-block:8px 12px}
-#ask{display:flex;gap:8px;align-items:end;margin-top:8px}
-textarea{flex:1;resize:none;max-height:140px;border:0;border-radius:22px;padding:10px 16px;background:var(--soft)}
-input[type=text]{flex:1;min-height:44px;border:0;border-radius:22px;padding:0 16px;background:var(--soft)}
-::placeholder{color:var(--quiet);opacity:1}
-fieldset{display:flex;border:0;margin:0;padding:0;gap:4px;align-items:center;flex-wrap:wrap}
-label.pick{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;cursor:pointer}
-label.pick input{position:absolute;opacity:0}
-label.pick:has(:checked){background:var(--soft);font-weight:600}
-label.pick:has(:focus-visible){outline:3px solid var(--sky1)}
-#web{margin-inline-start:auto}
-dialog{border:0;margin:0;width:min(420px,92vw);max-width:none;height:100%;max-height:none;padding:16px;background:var(--bg);color:var(--ink);overflow-y:auto}
-dialog::backdrop{background:#240a1e99}
-dialog h2{font:400 24px/1.2 Marcellus,Georgia,serif;margin:28px 0 8px}
-dialog ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-dialog li.row{flex-wrap:nowrap}dialog li.row>:first-child{flex:1;text-align:start;overflow-wrap:anywhere}
-dialog li button:not(:first-child){flex:none}
-details{border-radius:14px;background:var(--soft);padding:0 14px}summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
-details ul{list-style:disc;padding:0 0 12px 18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:12px;padding:0 12px;background:none;cursor:pointer}
+@media(hover:hover){button:hover,select:hover,summary:hover{background:var(--soft)}}
+button:disabled,select:disabled{opacity:.4;cursor:default}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 [hidden]{display:none!important}
+.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row{display:flex;gap:8px;align-items:center}
+.note{color:var(--quiet);font-size:14px;margin:0}
+.col{width:100%;max-width:768px;margin-inline:auto;padding-inline:16px}
+header{display:flex;align-items:center;padding:6px 8px}
+#mind{field-sizing:content;font-size:18px;font-weight:600;background:var(--bg)}
+#fresh{margin-inline-start:auto}
+main{overflow-y:auto;overscroll-behavior:contain}
+#empty{min-height:100%;display:grid;align-content:center;justify-items:center;gap:20px;padding-block:24px;text-align:center}
+#empty img{width:60px;border-radius:16px}
+h2{font-size:28px;line-height:1.2;font-weight:600;margin:0;text-wrap:balance}
+#starts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#starts button{border:1px solid var(--line);border-radius:22px;padding-inline:16px}
+#log{padding-block:12px 24px}
+.msg{overflow-wrap:anywhere}
+.msg:not(.md){white-space:pre-wrap}
+.me{width:fit-content;max-width:82%;margin:20px 0 20px auto;background:var(--soft);padding:9px 16px;border-radius:22px}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md :is(h1,h2,h3,h4,h5,h6){font-size:19px;font-weight:600;line-height:1.35;margin:22px 0 8px}
+.md :is(ul,ol){padding-inline-start:24px}.md li{margin-block:4px}
+.md blockquote{margin-inline:0;padding-inline-start:16px;border-inline-start:3px solid var(--line)}
+.md hr{border:0;border-top:1px solid var(--line);margin-block:20px}
+code{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:2px 5px;border-radius:6px}
+.block{background:var(--soft);border-radius:14px;margin-block:14px;direction:ltr;text-align:left}
+.block>button{display:block;margin-inline-start:auto;color:var(--quiet);font-size:14px}
+pre{margin:0;padding:0 16px 14px;overflow-x:auto}pre code{padding:0;background:none;overflow-wrap:normal}
+.scroll{overflow-x:auto}table{border-collapse:collapse}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);min-width:90px}
+.tools{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:14px;color:var(--quiet);margin-bottom:12px}
+.tools button{margin-inline-start:-12px}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.dot{display:block;width:12px;height:12px;margin-block:7px;border-radius:50%;background:var(--ink);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.lesson{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px}.lesson p{margin:0 0 10px}
+.main{background:var(--ink)!important;color:var(--bg);border-radius:22px;padding-inline:18px}
+footer{padding-bottom:10px}
+#ask{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:6px}
+#ask:focus-within{border-color:var(--quiet)}
+textarea{display:block;width:100%;resize:none;max-height:180px;border:0;outline:0;padding:8px 12px 4px;background:none}
+#web{border-radius:22px;color:var(--quiet)}#web[aria-pressed=true]{color:var(--pink);font-weight:600}
+#go{margin-inline-start:auto;width:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+#go:not([data-busy]) .stop,#go[data-busy] .up{display:none}
+#status{text-align:center;font-size:13px;margin-top:8px}
+::placeholder{color:var(--quiet);opacity:1}
+dialog{border:0;margin:0;width:min(320px,86vw);max-width:none;height:100%;max-height:none;padding:8px;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#0008}
+dialog .note{padding:0 12px}dialog>.note{margin-top:18px}
+dialog ul{list-style:none;margin:0;padding:0}
+#chats li,#lessons li{display:flex;align-items:center}
+#chats li>:first-child{flex:1;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chats [aria-current]{background:var(--soft)}
+#lessons li>:first-child{flex:1;padding:8px 12px;overflow-wrap:anywhere}
+.del{flex:none;color:var(--quiet)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:12px;border-radius:12px;cursor:pointer}
+summary::after{content:"";width:8px;height:8px;border:solid var(--quiet);border-width:0 2px 2px 0;rotate:45deg;flex:none}details[open]>summary::after{rotate:225deg}
+#teachers ul{list-style:disc;padding:0 12px 8px 30px;font-size:15px}#teachers .tools{padding-inline:12px;margin:0 0 12px}
+#teach-form{padding:8px 12px}#teach{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:none}
+#develop{margin:0 12px 12px}
+hr{border:0;border-top:1px solid var(--line);margin:12px}
 </style></head><body>
 <header>
-  <button id="open" aria-label="Open menu"><svg width="20" height="14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h12" stroke="currentColor" stroke-width="2"/></svg></button>
-  <h1>Solenne</h1>
-  <button id="fresh" aria-label="New chat"><svg width="18" height="18" aria-hidden="true"><path d="M9 1v16M1 9h16" stroke="currentColor" stroke-width="2"/></svg></button>
+  <h1 class="off">Solenne</h1>
+  <button id="open" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button>
+  <select id="mind" aria-label="Who answers"><option value="solenne">Solenne</option><option value="gpt">Your GPT</option></select>
+  <button id="fresh" aria-label="New chat"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18 3l3 3-9 9H9v-3z"/></svg></button>
 </header>
 <main id="scroll">
-  <section id="sky">
-    <div class="art"><svg viewBox="14 18 72 64" aria-hidden="true"><path d="M17 47.500a26 26 0 0 1 52 0zM31 52.500a26 26 0 0 0 52 0z"/></svg></div>
-    <div class="col"><h2 id="hello">What are we working on?</h2><div class="starts" id="starts"></div></div>
-  </section>
+  <section class="col" id="empty"><img src="logo.svg" alt="" width="60" height="60"><h2 id="hello">What's on your mind?</h2><div id="starts"></div></section>
   <div class="col" id="log" role="log" hidden></div>
 </main>
 <footer class="col">
+  <form id="ask"><textarea id="say" rows="1" aria-label="Message" placeholder="Ask anything"></textarea>
+    <div class="row">
+      <button type="button" id="web" class="row" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Search</button>
+      <button id="go" aria-label="Send" disabled><svg class="up" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg class="stop" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></svg></button>
+    </div></form>
   <p class="note" id="status" role="status"></p>
-  <fieldset><legend hidden>Which mind answers</legend>
-    <label class="pick"><input type="radio" name="mind" id="mind-solenne" checked>Solenne</label>
-    <label class="pick"><input type="radio" name="mind" id="mind-gpt">Your GPT</label>
-    <label class="pick" id="web" hidden><input type="checkbox" id="search">Search the web</label>
-  </fieldset>
-  <form id="ask"><textarea id="say" rows="1" aria-label="Message" placeholder="Ask anything"></textarea><button class="main" id="go">Send</button></form>
 </footer>
 <dialog id="menu" aria-label="Menu">
-  <div class="row"><button id="close">Close</button></div>
-  <h2>Chats</h2><p class="note" id="chats-note">Loading your chats…</p><ul id="chats"></ul>
-  <h2>What I've learned</h2><p class="note">I follow these in every chat.</p><ul id="lessons"></ul>
-  <form class="row" id="teach-form" style="margin-block:8px"><input type="text" id="teach" maxlength="300" aria-label="Teach me something" placeholder="Teach me something"><button>Save</button></form>
-  <button class="main" id="develop">Develop yourself</button>
-  <h2>Who I've studied</h2><p class="note">Their published ideas, summarised. They don't know or endorse this app.</p><ul id="teachers"></ul>
+  <button id="close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="note" id="chats-note">Loading your chats…</p><ul id="chats"></ul>
+  <hr>
+  <details><summary>What I've learned</summary>
+    <p class="note">I follow these in every chat.</p><ul id="lessons"></ul>
+    <form class="row" id="teach-form"><input type="text" id="teach" maxlength="300" aria-label="Teach me something" placeholder="Teach me something"><button>Save</button></form>
+    <button class="main" id="develop">Develop yourself</button></details>
+  <details><summary>Business teachers</summary>
+    <p class="note">Their published ideas, summarised. They don't know or endorse this app.</p><ul id="teachers"></ul></details>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js" integrity="sha384-DOUwTXbuiiQxlONuue5N42674XXDfjIJ/LTPtJMZ2ZV1Ir4NRQ3OnM/yM505YQAc" crossorigin="anonymous"></script>
 <script src="teachers.js"></script>
 <script src="gpt.js"></script>
 <script>
@@ -92,45 +116,67 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const say = text => { $("status").textContent = text; };
 const blank = () => ({ id: null, messages: [] });
 const STARTS = {
-  solenne: ["Help me make an offer people want to say yes to", "Plan a week of posts from what I already do", "Find the steps I can delete from how I work", "Teach me one useful Python idea"],
+  solenne: ["Explain something to me", "Help me write a message", "Write some code with me", "Give me ideas", "Just chat"],
   gpt: ["The secret of success is", "A young man who saves his money", "Never give up, for"],
 };
-const RULES = `You are Solenne, a personal assistant app. You run on Claude, made by Anthropic; say so if asked.
-Answer in the language the person writes in. Be direct and warm, and use plain words. Write plain text without Markdown symbols: short paragraphs, and "- " for lists.
-You can chat, write, explain, plan and write code. If you search the web, keep personal details out of the search words.
-In this app you cannot make or edit images or video; say so if asked, and offer a script, shot list or prompt.
-On business questions, use the ideas below where they fit and name whose idea it is. They are summaries: never present them as quotes, never speak as these people, and mention real risks, especially about money.
+const RULES = () => `You are Solenne, a personal assistant app. You run on Claude, made by Anthropic; say so if asked. Today is ${new Date().toDateString()}.
+Talk about anything the person brings: everyday life, ideas, feelings, study, science, history, languages, writing, code, food, sport, films, work. Follow their lead, like a sharp and friendly companion, and keep small talk short.
+Answer in the language the person writes in. Be direct and warm, use plain words, and match the length to the question. Use Markdown only where it helps: lists, tables, and code blocks for code.
+If you search the web, keep personal details out of the search words.
+In this app you cannot see files or make images or video; say so if asked, and offer a script, shot list or prompt.
+Only when the question is about business, marketing or making money, use the ideas below where they fit and name whose idea it is. They are summaries: never present them as quotes, never speak as these people, and mention real risks.
 ${TEACHERS.map(t => `${t.name}: ${t.ideas.join(" ")}`).join("\n")}`;
 
 let sample = null, chatDocs = null, lessonDocs = null, saving = Promise.resolve();
 let chat = blank(), gptLog = [], chats = [], lessons = [], busy = null, brain = null, canSearch = false;
-const usingGpt = () => $("mind-gpt").checked;
+const usingGpt = () => $("mind").value === "gpt";
+const typed = () => { $("say").style.height = "auto"; $("say").style.height = $("say").scrollHeight + "px"; $("go").disabled = !busy && !$("say").value.trim(); };
+const put = text => { $("say").value = text; typed(); };
 const messages = () => usingGpt() ? gptLog : chat.messages;
 
+const TAGS = "p br strong em del a ul ol li code pre h1 h2 h3 h4 h5 h6 blockquote hr table thead tbody tr th td".split(" ");
+function copier(text) {
+  const b = el("button", { type: "button", textContent: "Copy" });
+  b.onclick = () => navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Couldn't copy"; }).then(() => setTimeout(() => { b.textContent = "Copy"; }, 2000));
+  return b;
+}
+window.marked?.use({ renderer: { html: t => t.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") } });  // show HTML tags as text
+function format(node, text) {  // Markdown in, only the plain tags above out
+  if (!window.marked || !window.DOMPurify) { node.textContent = text; return; }
+  node.classList.add("md");
+  node.replaceChildren(DOMPurify.sanitize(marked.parse(text, { breaks: true }), { ALLOWED_TAGS: TAGS, ALLOWED_ATTR: ["href", "start"], ALLOW_DATA_ATTR: false, ALLOW_ARIA_ATTR: false, ALLOWED_URI_REGEXP: /^https?:/i, RETURN_DOM_FRAGMENT: true }));
+  for (const a of node.querySelectorAll("a")) Object.assign(a, { target: "_blank", rel: "noopener" });
+  for (const t of node.querySelectorAll("table")) { const box = el("div", { className: "scroll" }); t.replaceWith(box); box.append(t); }
+  for (const p of node.querySelectorAll("pre")) { const box = el("div", { className: "block" }, copier(p.textContent)); p.replaceWith(box); box.append(p); }
+}
 function bubble(m) {
-  const node = el("div", { className: m.role === "user" ? "msg me" : "msg", textContent: m.content, dir: "auto" });
+  const mine = m.role === "user", node = el("div", { className: mine ? "msg me" : "msg", dir: "auto" });
+  if (mine || usingGpt()) node.textContent = m.content; else format(node, m.content);
   $("log").append(node);
-  if (m.sources?.length) $("log").append(el("div", { className: "links" }, ...m.sources.filter(s => /^https?:\/\//.test(s.url)).map(s => el("a", { href: s.url, textContent: s.title || s.url, target: "_blank", rel: "noopener" }))));
+  if (!mine && m.content) $("log").append(el("div", { className: "tools" }, copier(m.content), ...(m.sources ?? []).filter(s => /^https?:\/\//.test(s.url)).map(s => el("a", { href: s.url, textContent: s.title || s.url, target: "_blank", rel: "noopener" }))));
   return node;
 }
 const toEnd = () => { $("scroll").scrollTop = $("scroll").scrollHeight; };
 function draw() {
   const list = messages(), gpt = usingGpt();
-  $("sky").hidden = list.length > 0;
+  $("empty").hidden = list.length > 0;
   $("log").hidden = !list.length;
   $("log").replaceChildren();
   list.forEach(bubble);
-  $("hello").textContent = gpt ? "Start a sentence. I'll carry on." : "What are we working on?";
+  $("hello").textContent = gpt ? "Start a sentence. I'll carry on." : "What's on your mind?";
   $("say").placeholder = gpt ? "Start a sentence" : "Ask anything";
   $("web").hidden = gpt || !canSearch;
   $("starts").replaceChildren(...STARTS[gpt ? "gpt" : "solenne"].map(text => el("button", { textContent: text, onclick: () => send(text) })));
-  say(gpt ? "The small model you built, running on this device. It imitates old business books and can't answer questions." : "");
+  say(gpt ? "The small model you built, running on this device. It imitates old business books and can't answer questions." : "Solenne runs on Claude and can make mistakes.");
   if (list.length) toEnd(); else $("scroll").scrollTop = 0;
 }
 function setBusy(control) {
   busy = control;
-  $("go").textContent = busy ? "Stop" : "Send";
-  for (const id of ["fresh", "develop", "mind-solenne", "mind-gpt"]) $(id).disabled = !!busy;
+  $("go").toggleAttribute("data-busy", !!busy);
+  $("go").setAttribute("aria-label", busy ? "Stop" : "Send");
+  $("log").setAttribute("aria-busy", !!busy);
+  for (const id of ["fresh", "develop", "mind"]) $(id).disabled = !!busy;
+  typed();
 }
 const friendly = e => e.code === "rate_limited" ? "You've reached your Claude usage limit for now. Try again later." :
   e.code === "not_granted" ? "Solenne needs your permission to use Claude. Reload and allow it to chat." :
@@ -151,20 +197,21 @@ function save() {
 }
 
 async function askSolenne(text) {
-  if (!sample) { $("say").value = text; return say("Solenne can't reach Claude here. Open the app from your Claude account."); }
+  if (!sample) { put(text); return say("Solenne can't reach Claude here. Open the app from your Claude account."); }
   chat.messages.push({ role: "user", content: text });
   draw();
-  const answer = bubble({ role: "assistant", content: "…" }), control = new AbortController();
+  const answer = bubble({ role: "assistant", content: "" }), control = new AbortController();
+  answer.append(el("span", { className: "dot" }));
   toEnd();
   setBusy(control);
   const learned = lessons.length ? `\nThis person taught you these lessons. Follow them:\n${lessons.map(l => "- " + l.text).join("\n")}` : "";
-  const input = [{ role: "user", content: RULES + learned }, { role: "assistant", content: "Understood." }, ...recent(chat.messages).map(({ role, content }) => ({ role, content }))];
+  const input = [{ role: "user", content: RULES() + learned }, { role: "assistant", content: "Understood." }, ...recent(chat.messages).map(({ role, content }) => ({ role, content }))];
   const options = { signal: control.signal, cache: false, onText: ({ text }) => {
     const near = $("scroll").scrollHeight - $("scroll").scrollTop - $("scroll").clientHeight < 80;
-    answer.textContent = text;
+    format(answer, text);
     if (near) toEnd();
   } };
-  if ($("search").checked && canSearch) options.webSearch = true;
+  if (canSearch && $("web").ariaPressed === "true") options.webSearch = true;
   let reply, problem = "";
   try { reply = await sample(input, options); }
   catch (e) { reply = e.text ? { text: e.text } : null; if (!control.signal.aborted) problem = friendly(e); }
@@ -175,11 +222,11 @@ async function askSolenne(text) {
     save();
   } else {
     chat.messages.pop();
-    $("say").value = text;
+    put(text);
   }
   setBusy(null);
   draw();
-  say(reply?.truncated ? "That answer was cut short. Ask me to continue." : problem);
+  if (reply?.truncated || problem) say(problem || "That answer was cut short. Ask me to continue.");
 }
 
 async function loadBrain() {
@@ -198,6 +245,8 @@ async function askGpt(text) {
   gptLog.push({ role: "user", content: text });
   draw();
   const m = { role: "assistant", content: text }, answer = bubble(m);
+  $("log").lastChild.remove();  // no Copy button until it is done
+  answer.append(el("span", { className: "dot" }));
   try {
     brain ??= await loadBrain();
     say("");
@@ -209,7 +258,7 @@ async function askGpt(text) {
       if (control.signal.aborted) break;
     }
     gptLog.push(m);
-  } catch { gptLog.pop(); $("say").value = text; }
+  } catch { gptLog.pop(); put(text); }
   setBusy(null);
   draw();
   if (!brain) say("Your GPT couldn't load. Check your connection and try again.");
@@ -217,8 +266,7 @@ async function askGpt(text) {
 function send(text) {
   text = text.trim();
   if (!text || busy) return;
-  $("say").value = "";
-  $("say").style.height = "auto";
+  put("");
   if (usingGpt()) return askGpt(text);
   if (/^(please )?(develop|improve|upgrade) (yourself|your self)\W*$/i.test(text)) return develop();
   return askSolenne(text);
@@ -257,46 +305,50 @@ ${recent}`, { signal: control.signal, cache: false });
     el("div", { className: "row" },
       el("button", { className: "main", textContent: "Keep it", onclick: async () => { if (await addLesson(lesson)) finish("Learned: " + lesson); } }),
       el("button", { textContent: "Skip", onclick: () => finish("Skipped.") })));
-  $("sky").hidden = true;
+  $("empty").hidden = true;
   $("log").hidden = false;
   $("log").append(card);
   toEnd();
 }
 
 const remover = (ref, name) => {
-  const b = el("button", { textContent: "Delete" });
+  const b = el("button", { className: "del", textContent: "Delete" });
   b.setAttribute("aria-label", "Delete " + name);
   b.onclick = () => {
     if (b.textContent === "Delete") { b.textContent = "Sure?"; setTimeout(() => { b.textContent = "Delete"; }, 4000); return; }
+    if (ref.id === chat.id) { chat = blank(); draw(); }
     ref.delete().catch(() => say("That couldn't be deleted. Try again."));
   };
   return b;
 };
 function drawLists() {
-  $("chats").replaceChildren(...chats.map(c => el("li", { className: "row" },
-    el("button", { textContent: c.title, disabled: !!busy, onclick: () => { chat = { id: c.id, messages: structuredClone(c.messages) }; $("mind-solenne").checked = true; $("menu").close(); draw(); } }),
-    remover(chatDocs.doc(c.id), c.title))));
-  $("lessons").replaceChildren(...lessons.map(l => el("li", { className: "row" }, el("span", { textContent: l.text }), remover(lessonDocs.doc(l.id), l.text))));
+  $("chats").replaceChildren(...chats.map(c => {
+    const open = el("button", { textContent: c.title, disabled: !!busy, onclick: () => { chat = { id: c.id, messages: structuredClone(c.messages) }; $("mind").value = "solenne"; $("menu").close(); draw(); } });
+    if (c.id === chat.id) open.setAttribute("aria-current", "true");
+    return el("li", {}, open, remover(chatDocs.doc(c.id), c.title));
+  }));
+  $("lessons").replaceChildren(...lessons.map(l => el("li", {}, el("span", { textContent: l.text }), remover(lessonDocs.doc(l.id), l.text))));
 }
 $("teachers").append(...TEACHERS.map(t => el("li", {}, el("details", {},
-  el("summary", {}, el("span", { textContent: t.name }), el("span", { className: "note", textContent: t.topic })),
+  el("summary", { textContent: t.name }),
   el("ul", {}, ...t.ideas.map(i => el("li", { textContent: i }))),
-  el("p", { className: "links" }, ...t.links.map(l => el("a", { href: l, textContent: new URL(l).hostname.replace("www.", ""), target: "_blank", rel: "noopener" })))))));
+  el("p", { className: "tools" }, ...t.links.map(l => el("a", { href: l, textContent: new URL(l).hostname.replace("www.", ""), target: "_blank", rel: "noopener" })))))));
 
 $("ask").onsubmit = e => { e.preventDefault(); if (busy) busy.abort(); else send($("say").value); };
 $("say").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches) { e.preventDefault(); $("ask").requestSubmit(); } };
-$("say").oninput = () => { $("say").style.height = "auto"; $("say").style.height = $("say").scrollHeight + "px"; };
+$("say").oninput = typed;
+$("web").onclick = () => $("web").setAttribute("aria-pressed", $("web").ariaPressed !== "true");
 $("open").onclick = () => { drawLists(); $("menu").showModal(); };
 $("close").onclick = () => $("menu").close();
 $("menu").onclick = e => { if (e.target === $("menu") && e.clientX > $("menu").offsetWidth) $("menu").close(); };
 $("fresh").onclick = () => { if (usingGpt()) gptLog = []; else chat = blank(); draw(); $("say").focus(); };
 $("develop").onclick = develop;
 $("teach-form").onsubmit = async e => { e.preventDefault(); if (await addLesson($("teach").value)) $("teach").value = ""; };
-$("mind-solenne").onchange = $("mind-gpt").onchange = draw;
+$("mind").onchange = draw;
 
 const start = kept => {
-  if (kept?.chat) { chat = kept.chat; gptLog = kept.gptLog; $("say").value = kept.draft; $("mind-gpt").checked = kept.gpt; }
-  for (const list of [chat.messages, gptLog]) if (list.at(-1)?.role === "user") $("say").value = list.pop().content;  // reloaded before the answer came
+  if (kept?.chat) { chat = kept.chat; gptLog = kept.gptLog; $("mind").value = kept.gpt ? "gpt" : "solenne"; put(kept.draft); }
+  for (const list of [chat.messages, gptLog]) if (list.at(-1)?.role === "user") put(list.pop().content);  // reloaded before the answer came
   draw();
 };
 const hot = window.claude?.hot;
@@ -321,7 +373,7 @@ if (hot?.ready) hot.ready(start); else start(hot?.data);
   chatDocs.orderBy("at", "desc").limit(50).onSnapshot(snap => {
     if (!snap.metadata.fromCache) clearTimeout(slow);
     chats = rows(snap);
-    $("chats-note").textContent = chats.length ? "" : "Your chats will be kept here.";
+    $("chats-note").textContent = chats.length ? "Chats" : "Your chats will be kept here.";
     drawLists();
   }, failed);
   lessonDocs.orderBy("at").onSnapshot(snap => { lessons = rows(snap); drawLists(); }, failed);
