@@ -47,13 +47,13 @@ const standIn = `export class Wllama {
   const shot = (page, n) => shots && page.screenshot({ path: path.join(shots, n + ".png") });
   const ask = async (page, t) => { await page.fill("#say", t); await page.click("#go"); };
   const idle = (page, timeout) => page.waitForFunction(() => document.getElementById("go").ariaLabel === "Send", null, { timeout });
-  const saved = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem("solenne-" + k)), key);
+  const saved = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem("mouad-" + k)), key);
 
   if (real) {
     const page = await open("allow");
     let t = Date.now();
     await page.evaluate(() => navigator.serviceWorker.ready);
-    await page.click("text=Download Solenne");
+    await page.click("text=Download Mouad");
     await page.waitForSelector("text=Just chat", { timeout: 240000 });
     console.log("downloaded in", (Date.now() - t) / 1000, "s");
     const talk = async q => { t = Date.now(); await ask(page, q); await idle(page, 200000); console.log(`\n> ${q}  (${((Date.now() - t) / 1000).toFixed(0)} s)\n${(await page.locator("#log .msg").last().innerText()).trim()}`); };
@@ -78,10 +78,10 @@ const standIn = `export class Wllama {
   await ask(page, "Hi");
   assert.equal(await page.inputValue("#say"), "Hi");  // nothing downloads until the person asks for it
   await page.evaluate(() => { window.noNetwork = true; });
-  await page.click("text=Download Solenne");
-  await page.waitForFunction(() => /couldn't start/.test(document.getElementById("status").textContent));
+  await page.click("text=Download Mouad");
+  await page.waitForFunction(() => /The download stopped/.test(document.getElementById("status").textContent));
   await page.evaluate(() => { window.noNetwork = false; window.badChip = true; });
-  await page.click("text=Download Solenne");
+  await page.click("text=Download Mouad");
   await page.waitForFunction(() => /250 of 507 MB/.test(document.getElementById("status").textContent));
   await shot(page, "2-download");
   await page.waitForSelector("text=Just chat");
@@ -126,7 +126,7 @@ const standIn = `export class Wllama {
   await idle(page);
   assert.match((await sent())[0].content, /- Keep answers short/);
 
-  await page.reload();  // chats and lessons are still there, and Solenne wakes by itself
+  await page.reload();  // chats and lessons are still there, and Mouad wakes by itself
   await page.waitForFunction(() => window.tries?.length);
   await page.click("#open");
   await shot(page, "5-menu");
@@ -138,7 +138,7 @@ const standIn = `export class Wllama {
   assert.deepEqual([await saved(page, "lessons"), await saved(page, "chats")], [[], []]);
   await page.click("#close");
 
-  await page.evaluate(() => { delete window.tries; localStorage.setItem("solenne-starting", "true"); });
+  await page.evaluate(() => { delete window.tries; localStorage.setItem("mouad-starting", "true"); });
   await page.reload();  // as if the phone had closed the app while the graphics chip was starting
   await page.waitForFunction(() => window.tries?.length);
   assert.deepEqual(await page.evaluate(() => window.tries), [0]);
@@ -153,6 +153,31 @@ const standIn = `export class Wllama {
   await page.reload();
   await shot(page, "7-dark");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);  // no sideways scroll
+  assert.deepEqual(page.errors, []);
+
+  // the Android app: a stand-in phone downloads, and its engine answers over /v1/
+  const context = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: "block" }), app = await context.newPage();
+  app.on("pageerror", e => page.errors.push(e.message));
+  await app.addInitScript(() => {
+    const states = ["starting 0 0", "downloading 250000000 507000000", "starting 507000000 507000000", "ready 507000000 507000000"];
+    window.Phone = { calls: [], start: (...a) => Phone.calls.push(a), status: () => states.length > 1 ? states.shift() : states[0], key: () => "secret", copy: t => { Phone.copied = t; } };
+  });
+  let request;
+  await context.route("**/v1/chat/completions", r => {
+    request = { key: r.request().headers().authorization, ...r.request().postDataJSON() };
+    return r.fulfill({ contentType: "text/event-stream", body: ["Salam ", "**Mouad** 👋"].map(content => `data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`).join("") + "data: [DONE]\n\n" });
+  });
+  await app.goto(site);
+  await app.click("text=Download Mouad");
+  await app.waitForSelector("text=Just chat");
+  await ask(app, "Hi");
+  await idle(app);
+  assert.match(await app.locator("#log .msg").last().innerText(), /^Salam Mouad 👋/);
+  assert.deepEqual([request.key, request.stream, request.messages.length, "abortSignal" in request], ["Bearer secret", true, 2, false]);
+  await app.click("#log .tools button");
+  assert.equal(await app.evaluate(() => Phone.copied), "Salam **Mouad** 👋");
+  assert.match((await app.evaluate(() => Phone.calls))[0].join(" "), /^https:\/\/huggingface\.co\/.* [0-9a-f]{64}$/);
+
   assert.deepEqual(page.errors, []);
   await browser.close();
   server.close();

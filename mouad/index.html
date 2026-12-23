@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Solenne</title>
-<meta name="description" content="Solenne is a personal AI that runs on your own phone. Chat about anything, even offline.">
+<title>Mouad</title>
+<meta name="description" content="Mouad is a personal AI that runs on your own phone. Chat about anything, even offline.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#1f1b1e">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="logo.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1b1e);--ink:light-dark(#1d171b,#f3eef0);--soft:light-dark(#f4f1f2,#322c30);--quiet:light-dark(#6f656b,#ab9fa6);--line:light-dark(#e3dde0,#453d42);--pink:light-dark(#c22a55,#ff9db0)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d171b;--soft:#f4f1f2;--quiet:#6f656b;--line:#e3dde0;--pink:#c22a55}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1b1e;--ink:#f3eef0;--soft:#322c30;--quiet:#ab9fa6;--line:#453d42;--pink:#ff9db0}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
@@ -16,6 +17,7 @@ button,select{min-height:44px;border:0;border-radius:12px;padding:0 12px;backgro
 button:disabled,select:disabled{opacity:.4;cursor:default}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+textarea:focus-visible{outline:0}  /* the box around it darkens instead */
 [hidden]{display:none!important}
 .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row{display:flex;gap:8px;align-items:center}
@@ -56,7 +58,7 @@ a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
 footer{padding-bottom:10px}
 #ask{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:6px}
 #ask:focus-within{border-color:var(--quiet)}
-textarea{display:block;width:100%;resize:none;max-height:180px;border:0;outline:0;padding:8px 12px 4px;background:none}
+textarea{display:block;width:100%;resize:none;max-height:180px;border:0;padding:8px 12px 4px;background:none}
 #go{margin-inline-start:auto;width:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
 #go:not([data-busy]) .stop,#go[data-busy] .up{display:none}
 #status{text-align:center;font-size:13px;margin-top:8px}
@@ -78,9 +80,9 @@ summary::after{content:"";width:8px;height:8px;border:solid var(--quiet);border-
 hr{border:0;border-top:1px solid var(--line);margin:12px}
 </style></head><body>
 <header>
-  <h1 class="off">Solenne</h1>
+  <h1 class="off">Mouad</h1>
   <button id="open" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button>
-  <select id="mind" aria-label="Who answers"><option value="solenne">Solenne</option><option value="gpt">Your GPT</option></select>
+  <select id="mind" aria-label="Who answers"><option value="mouad">Mouad</option><option value="gpt">Your GPT</option></select>
   <button id="fresh" aria-label="New chat"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18 3l3 3-9 9H9v-3z"/></svg></button>
 </header>
 <main id="scroll">
@@ -104,7 +106,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px}
     <button class="main" id="develop">Develop yourself</button></details>
   <details><summary>Business teachers</summary>
     <p class="note">Their published ideas, summarised. They don't know or endorse this app.</p><ul id="teachers"></ul></details>
-  <hr><p class="note">Your chats stay on this device. Solenne is built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener">Qwen3.5</a>, an open model by Alibaba, and runs with <a href="https://github.com/ngxson/wllama" target="_blank" rel="noopener">wllama</a>.</p>
+  <hr><p class="note">Your chats stay on this device. Mouad is built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener">Qwen3.5</a>, an open model by Alibaba, and runs with <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>.</p>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js" integrity="sha384-DOUwTXbuiiQxlONuue5N42674XXDfjIJ/LTPtJMZ2ZV1Ir4NRQ3OnM/yM505YQAc" crossorigin="anonymous"></script>
@@ -117,20 +119,20 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const say = text => { $("status").textContent = text; };
 const blank = () => ({ id: null, messages: [] });
 const STARTS = {
-  solenne: ["Explain something to me", "Help me write a message", "Write some code with me", "Give me ideas", "Just chat"],
+  mouad: ["Explain something to me", "Help me write a message", "Write some code with me", "Give me ideas", "Just chat"],
   gpt: ["The secret of success is", "A young man who saves his money", "Never give up, for"],
 };
 const STYLE = { temperature: 0.3, top_p: 0.8, top_k: 20, presence_penalty: 0.5, chat_template_kwargs: { enable_thinking: false } };  // low temperature: a small model invents less
 const ENGINE = "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/";
-const MODEL = { url: "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_0.gguf" };
-const RULES = () => `You are Solenne, a friendly personal assistant. You are your own AI, running on this person's own device without the internet. You are not ChatGPT and not Claude: you are Solenne, built on Qwen, an open model made by Alibaba. Today is ${new Date().toDateString()}.
+const MODEL = { url: "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_0.gguf", sha256: "444406ddd926550c724ec18d5120a9d40ded44908a063b0e66e9a7e5464c652c" };
+const RULES = () => `You are Mouad, a friendly personal assistant. You are your own AI, running on this person's own device without the internet. You are not ChatGPT and not Claude: you are Mouad, built on Qwen, an open model made by Alibaba. Today is ${new Date().toDateString()}.
 Talk about anything: everyday life, feelings, study, science, languages, writing, code, food, sport, business. Answer in the language the person writes in. Use plain words. Give the most common, simple answer, in a few sentences unless they ask for more.
 You cannot browse the web, see files, or make images or video.${lessons.length ? "\nThis person taught you these lessons. Follow them:\n" + lessons.map(l => "- " + l).join("\n") : ""}`;
 
 // shortcut: localStorage holds about 5 MB, roughly a thousand short chats. Move to IndexedDB if people fill it.
 const store = {
-  get(key, missing) { try { return JSON.parse(localStorage.getItem("solenne-" + key)) ?? missing; } catch { return missing; } },
-  set(key, value) { try { localStorage.setItem("solenne-" + key, JSON.stringify(value)); return true; } catch { say("There's no room left to save this. Delete some old chats."); return false; } },
+  get(key, missing) { try { return JSON.parse(localStorage.getItem("mouad-" + key)) ?? missing; } catch { return missing; } },
+  set(key, value) { try { localStorage.setItem("mouad-" + key, JSON.stringify(value)); return true; } catch { say("There's no room left to save this. Delete some old chats."); return false; } },
 };
 let chat = blank(), gptLog = [], chats = store.get("chats", []), lessons = store.get("lessons", []), busy = null, brain = null, waking = null;
 let stage = store.get("downloaded", false) ? "ready" : "new";
@@ -142,7 +144,7 @@ const messages = () => usingGpt() ? gptLog : chat.messages;
 const TAGS = "p br strong em del a ul ol li code pre h1 h2 h3 h4 h5 h6 blockquote hr table thead tbody tr th td".split(" ");
 function copier(text) {
   const b = el("button", { type: "button", textContent: "Copy" });
-  b.onclick = () => navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Couldn't copy"; }).then(() => setTimeout(() => { b.textContent = "Copy"; }, 2000));
+  b.onclick = () => (window.Phone ? Promise.resolve(Phone.copy(text)) : navigator.clipboard.writeText(text)).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Couldn't copy"; }).then(() => setTimeout(() => { b.textContent = "Copy"; }, 2000));
   return b;
 }
 window.marked?.use({ renderer: { html: t => t.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") } });  // show HTML tags as text
@@ -169,13 +171,13 @@ function draw() {
   $("log").hidden = !list.length;
   $("log").replaceChildren();
   list.forEach(bubble);
-  $("hello").textContent = gpt ? "Start a sentence. I'll carry on." : stage === "ready" ? "What's on your mind?" : "Meet Solenne";
+  $("hello").textContent = gpt ? "Start a sentence. I'll carry on." : stage === "ready" ? "What's on your mind?" : "Meet Mouad";
   $("say").placeholder = gpt ? "Start a sentence" : "Ask anything";
-  if (gpt || stage === "ready") $("starts").replaceChildren(...STARTS[gpt ? "gpt" : "solenne"].map(text => el("button", { textContent: text, onclick: () => send(text) })));
+  if (gpt || stage === "ready") $("starts").replaceChildren(...STARTS[gpt ? "gpt" : "mouad"].map(text => el("button", { textContent: text, onclick: () => send(text) })));
   else $("starts").replaceChildren(el("p", { className: "note", textContent: "A small AI that lives on your phone. It works offline, and your chats never leave this device." }),
-    stage === "new" ? el("button", { className: "main", textContent: "Download Solenne", onclick: () => wake().catch(() => {}) }) : bar,
+    stage === "new" ? el("button", { className: "main", textContent: "Download Mouad", onclick: () => wake().catch(() => {}) }) : bar,
     el("p", { className: "note", textContent: stage === "new" ? "507 MB, only once. Use Wi-Fi." : "Keep this screen open." }));
-  say(gpt ? "The small model you built, running on this device. It imitates old business books and can't answer questions." : "Solenne is a small AI and can be wrong. Check what matters.");
+  say(gpt ? "The small model you built, running on this device. It imitates old business books and can't answer questions." : "Mouad is a small AI and can be wrong. Check what matters.");
   if (list.length) toEnd(); else $("scroll").scrollTop = 0;
 }
 function setBusy(control) {
@@ -200,30 +202,36 @@ function save() {
 const wake = () => waking ??= load().catch(e => {
   console.error(e);
   waking = null;
-  if (stage !== "ready") stage = "new";
+  const downloading = stage !== "ready";
+  if (downloading) stage = "new";
   draw();
-  say(navigator.onLine ? "Solenne couldn't start. Check that you have 1 GB free, then try again. Your GPT still works." : "You're offline. Connect to the internet and try again.");
+  say(!navigator.onLine ? "You're offline. Connect to the internet and try again." : downloading ? "The download stopped. Check your connection and that you have 1 GB free, then tap Download Mouad again." : "Mouad couldn't start. Close some other apps, then try again. Your GPT still works.");
   throw e;
 });
-async function load() {  // fetch the model once, then start it: on the graphics chip if that works, else on the processor
+async function load() {  // fetch the model once, then start it
   if (stage === "new") { stage = "downloading"; draw(); }
+  const progress = ({ loaded, total }) => {
+    bar.value = loaded / total;
+    if (stage === "downloading" && !usingGpt()) say(`Downloading: ${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB`);
+  };
+  const downloaded = () => {
+    stage = "ready";
+    store.set("downloaded", true);
+    if (!busy) draw();
+  };
+  if (window.Phone) { await phone.ready(progress); downloaded(); return phone; }
   const awake = await navigator.wakeLock?.request("screen").catch(() => null);
   try {
     const { Wllama } = await import(ENGINE + "index.min.js");
     const engine = () => new Wllama({ default: ENGINE + "wasm/wllama.wasm" }, { suppressNativeLog: true, allowOffline: true });
     let w = engine();
     navigator.storage?.persist?.();
-    const model = await w.modelManager.getModelOrDownload(MODEL, { progressCallback: ({ loaded, total }) => {
-      bar.value = loaded / total;
-      if (stage === "downloading" && !usingGpt()) say(`Downloading: ${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB`);
-    } });
-    stage = "ready";
-    store.set("downloaded", true);
-    if (!busy) draw();
+    const model = await w.modelManager.getModelOrDownload(MODEL, { progressCallback: progress });
+    downloaded();
     if (!busy && !usingGpt()) say("Waking up…");
     if (store.get("starting", false)) store.set("processor", true);  // the phone closed the app during the last start
     store.set("starting", true);
-    const start = options => w.loadModel(model, { n_ctx: 4096, ...options });
+    const start = options => w.loadModel(model, { n_ctx: 4096, ...options });  // on the graphics chip if that works, else on the processor
     if (store.get("processor", false)) await start({ n_gpu_layers: 0 });
     else try { await start(); } catch (e) { console.warn(e); await w.exit().catch(() => {}); w = engine(); await start({ n_gpu_layers: 0 }); }
     store.set("starting", false);
@@ -231,9 +239,36 @@ async function load() {  // fetch the model once, then start it: on the graphics
     return w;
   } finally { awake?.release(); }
 }
+const phone = {  // the Android app: android/src/MainActivity.java runs the model outside the browser, which is faster
+  async ready(progress = () => {}) {
+    Phone.start(MODEL.url, MODEL.sha256);
+    for (;;) {
+      const [state, loaded, total] = Phone.status().split(" ");
+      if (state === "ready") return;
+      if (state === "failed") throw new Error("The engine didn't start");
+      if (state === "downloading") progress({ loaded: +loaded, total: +total });
+      else if (!busy && !usingGpt()) say("Waking up…");
+      await new Promise(r => setTimeout(r, 300));
+    }
+  },
+  async createChatCompletion({ abortSignal, ...body }) {
+    await phone.ready();  // Android may have stopped it while the app was in the background
+    const r = await fetch("/v1/chat/completions", { method: "POST", signal: abortSignal, headers: { Authorization: "Bearer " + Phone.key() }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(await r.text());
+    return body.stream ? phone.chunks(r.body) : r.json();
+  },
+  async *chunks(stream) {
+    const reader = stream.pipeThrough(new TextDecoderStream()).getReader();
+    for (let rest = "", r; !(r = await reader.read()).done;) {
+      const lines = (rest + r.value).split("\n");
+      rest = lines.pop();
+      for (const line of lines) if (line.startsWith("data: {")) yield JSON.parse(line.slice(6));
+    }
+  },
+};
 
-async function askSolenne(text) {
-  if (stage === "new") { put(text); return say("Download Solenne first. It takes one tap."); }
+async function askMouad(text) {
+  if (stage === "new") { put(text); return say("Download Mouad first. It takes one tap."); }
   if (text.length > 6000) { put(text); return say("That message is too long for me. Send a shorter part."); }
   chat.messages.push({ role: "user", content: text });
   draw();
@@ -304,7 +339,7 @@ function send(text) {
   put("");
   if (usingGpt()) return askGpt(text);
   if (/^(please )?(develop|improve|upgrade) (yourself|your self)\W*$/i.test(text)) return develop();
-  return askSolenne(text);
+  return askMouad(text);
 }
 
 function addLesson(text) {
@@ -316,7 +351,7 @@ function addLesson(text) {
 }
 async function develop() {
   $("menu").close();
-  if (stage === "new") return say("Download Solenne first. It takes one tap.");
+  if (stage === "new") return say("Download Mouad first. It takes one tap.");
   const said = [chat, ...chats.filter(c => c.id !== chat.id).slice(0, 4)].flatMap(c => c.messages.filter(m => m.role === "user").slice(-8).map(m => "- " + m.content.slice(0, 300))).join("\n").slice(0, 5000);
   if (!said) return say("Chat with me a little first, so I have something to learn from.");
   const control = new AbortController();
@@ -359,7 +394,7 @@ const remover = (remove, name) => {
 function drawLists() {
   $("chats-note").textContent = chats.length ? "Chats" : "Your chats will be kept here.";
   $("chats").replaceChildren(...chats.map(c => {
-    const open = el("button", { textContent: c.title, onclick: () => { chat = { id: c.id, messages: structuredClone(c.messages) }; $("mind").value = "solenne"; $("menu").close(); draw(); } });
+    const open = el("button", { textContent: c.title, onclick: () => { chat = { id: c.id, messages: structuredClone(c.messages) }; $("mind").value = "mouad"; $("menu").close(); draw(); } });
     open.disabled = !!busy;
     if (c.id === chat.id) open.setAttribute("aria-current", "true");
     return el("li", {}, open, remover(() => {
@@ -388,6 +423,6 @@ $("mind").onchange = draw;
 
 draw();
 if (stage === "ready") wake().catch(() => {});
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.warn);
+if ("serviceWorker" in navigator && !window.Phone) navigator.serviceWorker.register("sw.js").catch(console.warn);
 }
 </script></body></html>

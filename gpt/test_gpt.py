@@ -93,7 +93,7 @@ def test_browser_version_matches():
             w.copy_((scale * small).view_as(w))
         code = ("const G=require(process.argv[1]),g=new G(JSON.parse(require('fs').readFileSync(process.argv[2])));"
                 "const ids=g.encode(process.argv[3]);console.log(JSON.stringify([ids,ids.map(i=>[...g.step(i)])]))")
-        app = Path(__file__).resolve().parent.parent / "solenne" / "gpt.js"
+        app = Path(__file__).resolve().parent.parent / "mouad" / "gpt.js"
         out = subprocess.run(["node", "-e", code, str(app), d + "/m.json", text], capture_output=True, text=True, check=True)
         got_ids, got = json.loads(out.stdout)
         cache = [{} for _ in model.blocks]

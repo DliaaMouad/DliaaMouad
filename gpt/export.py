@@ -1,6 +1,6 @@
-"""Shrink a trained checkpoint to 8-bit numbers so the Solenne app can run it on a phone.
+"""Shrink a trained checkpoint to 8-bit numbers so the Mouad app can run it on a phone.
 
-    python export.py business.pt ../solenne/gpt.json
+    python export.py business.pt ../mouad/gpt.json
 """
 import base64
 import json

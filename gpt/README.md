@@ -41,7 +41,7 @@ To change the model's size, edit `Config`.
 ```bash
 python books.py                                                       # downloads 11 old books, writes business.txt
 python gpt.py --ckpt business.pt train --data business.txt --steps 4000   # about 26 minutes on a 4-core CPU
-python export.py business.pt ../solenne/gpt.json                      # shrinks it for the phone app
+python export.py business.pt ../mouad/gpt.json                        # shrinks it for the phone app
 ```
 
 The books are free of copyright and come from Project Gutenberg: P. T. Barnum, Benjamin Franklin, Andrew Carnegie,

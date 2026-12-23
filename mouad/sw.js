@@ -1,6 +1,6 @@
 "use strict";
 // Keeps a copy of the app so it opens without internet. The engine stores the big model itself.
-const CACHE = "solenne-1", CDN = "https://cdn.jsdelivr.net/npm/";
+const CACHE = "mouad-3", CDN = "https://cdn.jsdelivr.net/npm/";
 const FILES = ["./", "teachers.js", "gpt.js", "gpt.json", "logo.svg", "logo.png", "manifest.webmanifest",
   CDN + "marked@15.0.12/marked.min.js", CDN + "dompurify@3.5.0/dist/purify.min.js", CDN + "@wllama/wllama@4.0.0/esm/index.min.js"];
 
