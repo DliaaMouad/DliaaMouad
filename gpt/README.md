@@ -51,34 +51,32 @@ On a 4-core CPU, generation went from 221 to 476 tokens per second. A training s
 
 ## Results
 
-These numbers are from the first version; the new training run is still in progress.
+Both versions were trained once with the default settings (1.9M parameters, 2,000 steps), then scored on the whole
+validation split: 58,624 tokens neither had trained on. Lower is better.
 
-The default run (1.9M parameters, 2,000 steps) took about 14 minutes on a 4-core CPU.
+| version | validation loss |
+|---------|----------------:|
+| guessing evenly among 512 tokens, `ln(512)` | 6.24 |
+| GPT-2 style | 3.02 |
+| this version | **2.78** |
 
-| step | train loss | validation loss |
-|-----:|-----------:|----------------:|
-| untrained | 6.24 | 6.24 |
-| 250 | 3.52 | 3.68 |
-| 1000 | 2.85 | 3.20 |
-| 1750 (saved) | 2.63 | 3.01 |
-| 2000 | 2.58 | 3.03 |
+Training takes roughly 12 to 15 minutes on a 4-core CPU.
 
-The untrained row is the theoretical value for guessing evenly among 512 tokens, `ln(512)`.
+As a correctness check, the trained weights were loaded into the Llama implementation in Hugging Face `transformers`,
+which uses the same design. The outputs matched to within 0.00002, and 100 tokens of greedy text were identical.
 
-Unedited sample for the prompt `ROMEO:`
+Unedited sample for the prompt `JULIET:`
 
 ```
-ROMEO:
-My daughter, no day thought.
+JULIET:
+It shall be found, if you shall be done:
+His child is safely keep their pity
+Of tears to the Bohemia; he is careful.
 
-LUMNTES:
-If thou art not: I did the look him in
-Enoon much of lime about their proclaim.
-
-MERCUTIO:
-I do nothing too suitor to see it.
-Ay, I will find to the enound
-Been, I will be my object.
+POLIXENES:
+It was, my lords,
+If you may be done: I come, boy,
+When I will fear, have you enjoy'd
 ```
 
 It has learned the play format, names and mostly real words, but not meaning. That takes far more data and a bigger model.
