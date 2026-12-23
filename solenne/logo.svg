@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Solenne">
+  <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8da1"/><stop offset="1" stop-color="#ffc07a"/></linearGradient></defs>
+  <rect width="100" height="100" fill="url(#dawn)"/>
+  <path fill="#3b1030" d="M17 47.500a26 26 0 0 1 52 0zM31 52.500a26 26 0 0 0 52 0z"/>
+</svg>

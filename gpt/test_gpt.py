@@ -1,9 +1,16 @@
 """Run with: python test_gpt.py"""
+import json
 import math
+import shutil
+import subprocess
+import tempfile
+from dataclasses import asdict
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
 
+from export import export, quantize
 from gpt import GPT, Attention, Config, Tokenizer, estimate_loss, rotate
 
 CFG = Config(vocab_size=300, block_size=16, n_layer=2, n_head=2, n_embd=32, dropout=0.0)
@@ -69,6 +76,30 @@ def test_loss_estimate_is_repeatable():
     for size in (17, 1000):  # 17 = one window, the smallest data train() accepts
         data = torch.randint(300, (size,))
         assert estimate_loss(model, data, 4, "cpu") == estimate_loss(model, data, 4, "cpu")
+
+
+def test_browser_version_matches():
+    if not shutil.which("node"):
+        return print("skipped, needs node:", end=" ")
+    text = "the cat sat on the mat. héllo 👋 \n\n" * 9
+    tok = Tokenizer.train(text, 300)
+    model = GPT(Config(**{**asdict(CFG), "vocab_size": len(tok.vocab)})).eval()
+    ids = tok.encode(text)
+    assert len(ids) > 2 * CFG.block_size  # so the cache has to drop old tokens
+    with torch.no_grad(), tempfile.TemporaryDirectory() as d:
+        export({"config": asdict(model.cfg), "merges": list(tok.merges), "model": model.state_dict()}, d + "/m.json")
+        for w in model.parameters():
+            scale, small = quantize(w)
+            w.copy_((scale * small).view_as(w))
+        code = ("const G=require(process.argv[1]),g=new G(JSON.parse(require('fs').readFileSync(process.argv[2])));"
+                "const ids=g.encode(process.argv[3]);console.log(JSON.stringify([ids,ids.map(i=>[...g.step(i)])]))")
+        app = Path(__file__).resolve().parent.parent / "solenne" / "gpt.js"
+        out = subprocess.run(["node", "-e", code, str(app), d + "/m.json", text], capture_output=True, text=True, check=True)
+        got_ids, got = json.loads(out.stdout)
+        cache = [{} for _ in model.blocks]
+        want = torch.cat([model(torch.tensor([[i]]), cache=cache)[0][0] for i in ids])
+    assert got_ids == ids
+    assert torch.allclose(torch.tensor(got), want, atol=1e-4)
 
 
 if __name__ == "__main__":
