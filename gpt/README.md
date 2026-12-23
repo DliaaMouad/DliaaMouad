@@ -36,6 +36,17 @@ A GPT does one thing: given some text, predict the next token. Writing is that p
 
 To change the model's size, edit `Config`.
 
+## Train it on business books
+
+```bash
+python books.py                                                       # downloads 11 old books, writes business.txt
+python gpt.py --ckpt business.pt train --data business.txt --steps 4000   # about 26 minutes on a 4-core CPU
+python export.py business.pt ../solenne/gpt.json                      # shrinks it for the phone app
+```
+
+The books are free of copyright and come from Project Gutenberg: P. T. Barnum, Benjamin Franklin, Andrew Carnegie,
+Samuel Smiles, Orison Swett Marden and others. [`books.py`](books.py) lists them all.
+
 ## GPT-2 style vs. this version
 
 The first version (commit `95d9beb`) followed GPT-2. This one uses parts found in many newer published models:
@@ -80,3 +91,26 @@ When I will fear, have you enjoy'd
 ```
 
 It has learned the play format, names and mostly real words, but not meaning. That takes far more data and a bigger model.
+
+### Business books
+
+The last 10% of every book was held back for scoring. *Bits per byte* measures how surprised a model is by each
+character, so it can compare models with different tokens. Lower is better.
+
+| model, on held-back business text | bits per byte |
+|---|---:|
+| trained on Shakespeare | 2.92 |
+| trained on the business books | **1.74** |
+
+Both rows use the same 300,000 characters. On all 222,208 held-back tokens the business model's loss is 2.61, and the
+8-bit phone version scores the same. Three of the books are by Marden and share some passages, so the real score may be
+slightly worse.
+
+Unedited sample for the prompt `The secret of success is`:
+
+```
+The secret of success is prepared.
+
+The fact that there is nothing in these correctness—yes it is sure by which investments and efforts of energy and
+reputation; and the significance in the defeat of integrity and sense.
+```
