@@ -232,9 +232,12 @@ def get_batch(data, block_size, batch_size, device):
 
 @torch.no_grad()
 def estimate_loss(model, data, batch_size, device, batches=20):
+    # The same evenly spaced windows every time, so scores from different steps are comparable.
+    T, n = model.cfg.block_size, batches * batch_size
+    starts = torch.arange(n) * (len(data) - T - 1) // (n - 1)
+    windows = data[starts[:, None] + torch.arange(T + 1)].to(device)
     model.eval()
-    losses = [model(*get_batch(data, model.cfg.block_size, batch_size, device))[1].item()
-              for _ in range(batches)]
+    losses = [model(w[:, :-1], w[:, 1:])[1].item() for w in windows.split(batch_size)]
     model.train()
     return sum(losses) / batches
 

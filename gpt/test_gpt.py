@@ -4,7 +4,7 @@ import math
 import torch
 import torch.nn.functional as F
 
-from gpt import GPT, Attention, Config, Tokenizer, rotate
+from gpt import GPT, Attention, Config, Tokenizer, estimate_loss, rotate
 
 CFG = Config(vocab_size=300, block_size=16, n_layer=2, n_head=2, n_embd=32, dropout=0.0)
 
@@ -62,6 +62,13 @@ def test_learns_and_generates():
     assert loss.item() < 0.05
     assert model.generate(seq[:, :1], 16, top_k=1).tolist() == seq.tolist()
     assert model.generate(seq[:, :1], 40).shape == (1, 41)  # longer than block_size
+
+
+def test_loss_estimate_is_repeatable():
+    model = GPT(CFG)
+    for size in (17, 1000):  # 17 = one window, the smallest data train() accepts
+        data = torch.randint(300, (size,))
+        assert estimate_loss(model, data, 4, "cpu") == estimate_loss(model, data, 4, "cpu")
 
 
 if __name__ == "__main__":
